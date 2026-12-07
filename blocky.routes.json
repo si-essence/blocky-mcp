@@ -1,0 +1,370 @@
+{
+  "source": {
+    "project": "0xERR0R/blocky",
+    "version": "0.38.0",
+    "license": "Apache-2.0",
+    "commit": "b8176d2cfef0a3b8db4404c1a98432c66c3b1ba1",
+    "tag": "v0.38.0",
+    "tagObject": "b8176d2cfef0a3b8db4404c1a98432c66c3b1ba1",
+    "root": ".",
+    "sourceSha256": "d873fafc3bfc1d145ee685fff1f77cb145aa3b5c8f7322672ba3ff70412d8552",
+    "routeTreeSha256": "51fe96519d0bcde38dd5257212c3c8037c476f91411da1b369e492368cc2913e",
+    "files": [
+      {
+        "path": "docs/api/openapi.yaml",
+        "sha256": "d873fafc3bfc1d145ee685fff1f77cb145aa3b5c8f7322672ba3ff70412d8552"
+      },
+      {
+        "path": "api/api_server.gen.go",
+        "sha256": "fc1cbad687c45ec5bd4bcbe855d2fd4d3a0f91a711a7f42e127ec12206778cca"
+      },
+      {
+        "path": "server/server_endpoints.go",
+        "sha256": "1590b770038bb2b5a7dd6a6f3e319dfc0892f1b379d4b75c5aacacf8efe96f82"
+      },
+      {
+        "path": "server/http.go",
+        "sha256": "c3c7c5f7cf9aa4c735d0e7c67c329c6cd412b244b5954a2577c5d88399543654"
+      },
+      {
+        "path": "metrics/metrics.go",
+        "sha256": "848ecddeadd01f4d3d9696891b7ae965a5f0845fffcddbda20c4ea01b9c7de46"
+      },
+      {
+        "path": "config/metrics.go",
+        "sha256": "b9cc014133b0b29b2f66418fde8d9f5b64dd582e365a93b1fcbdff1ead2de244"
+      },
+      {
+        "path": "config/pprof.go",
+        "sha256": "910cc923a042844ab00909cb535e96fbd0eb4bee091367be86c71542befab74b"
+      }
+    ]
+  },
+  "operations": [
+    {
+      "method": "GET",
+      "path": "/api/blocking/disable",
+      "operationId": "disableBlocking",
+      "sourceFile": "api/api_server.gen.go",
+      "spec": true,
+      "exclude": false,
+      "tool": "blocky_blocking",
+      "action": "disable",
+      "write": true,
+      "destructive": true,
+      "summary": "Disable blocking. Omit duration to leave it off until enable. duration is a Go duration (300s, 5m, 1h, 5m30s). groups is a comma-separated list; omit it to disable every group. An unknown group is HTTP 400."
+    },
+    {
+      "method": "GET",
+      "path": "/api/blocking/enable",
+      "operationId": "enableBlocking",
+      "sourceFile": "api/api_server.gen.go",
+      "spec": true,
+      "exclude": false,
+      "tool": "blocky_blocking",
+      "action": "enable",
+      "write": true,
+      "destructive": false,
+      "summary": "Enable blocking for every group. This clears a timed or group disable."
+    },
+    {
+      "method": "GET",
+      "path": "/api/blocking/status",
+      "operationId": "blockingStatus",
+      "sourceFile": "api/api_server.gen.go",
+      "spec": true,
+      "exclude": false,
+      "tool": "blocky_blocking",
+      "action": "status",
+      "write": false,
+      "destructive": false,
+      "summary": "Read whether blocking is enabled, which groups are disabled, and seconds until a timed disable ends."
+    },
+    {
+      "method": "POST",
+      "path": "/api/lists/refresh",
+      "operationId": "listRefresh",
+      "sourceFile": "api/api_server.gen.go",
+      "spec": true,
+      "exclude": false,
+      "tool": "blocky_lists",
+      "action": "refresh",
+      "write": true,
+      "destructive": false,
+      "summary": "Reload every denylist and allowlist. A download or parse failure is HTTP 500 with a plain-text body."
+    },
+    {
+      "method": "POST",
+      "path": "/api/query",
+      "operationId": "query",
+      "sourceFile": "api/api_server.gen.go",
+      "spec": true,
+      "exclude": false,
+      "tool": "blocky_query",
+      "action": "query",
+      "write": false,
+      "destructive": false,
+      "summary": "Resolve one DNS name through Blocky. type is a DNS type such as A or AAAA. This POST does not change blocking, lists, or the cache. responseType BLOCKED is a denylist hit."
+    },
+    {
+      "method": "POST",
+      "path": "/api/cache/flush",
+      "operationId": "cacheFlush",
+      "sourceFile": "api/api_server.gen.go",
+      "spec": true,
+      "exclude": false,
+      "tool": "blocky_cache",
+      "action": "flush",
+      "write": true,
+      "destructive": false,
+      "summary": "Remove every DNS response from the cache."
+    },
+    {
+      "method": "GET",
+      "path": "/api/stats",
+      "operationId": "getStats",
+      "sourceFile": "api/api_server.gen.go",
+      "spec": true,
+      "exclude": false,
+      "tool": "blocky_stats",
+      "action": "get",
+      "write": false,
+      "destructive": false,
+      "summary": "Read the in-memory 24h statistics snapshot. When statistics are disabled, Blocky returns HTTP 503 and the plain text 'statistics are disabled'."
+    },
+    {
+      "method": "GET",
+      "path": "/dns-query",
+      "operationId": "dohGet",
+      "sourceFile": "server/server_endpoints.go",
+      "spec": false,
+      "exclude": true,
+      "reason": "DNS-over-HTTPS binary query (application/dns-message) on the default ports.dohPath. Not a JSON control API."
+    },
+    {
+      "method": "GET",
+      "path": "/dns-query/",
+      "operationId": "dohGetSlash",
+      "sourceFile": "server/server_endpoints.go",
+      "spec": false,
+      "exclude": true,
+      "reason": "Same DoH GET handler registered on the trailing-slash form of ports.dohPath. Binary DNS, not JSON."
+    },
+    {
+      "method": "GET",
+      "path": "/dns-query/{clientID}",
+      "operationId": "dohGetClient",
+      "sourceFile": "server/server_endpoints.go",
+      "spec": false,
+      "exclude": true,
+      "reason": "DoH GET with a client id path segment. The body is a DNS message, so it is not an MCP tool."
+    },
+    {
+      "method": "POST",
+      "path": "/dns-query",
+      "operationId": "dohPost",
+      "sourceFile": "server/server_endpoints.go",
+      "spec": false,
+      "exclude": true,
+      "reason": "DoH POST of a raw DNS message. The connector uses POST /api/query for a JSON lookup instead."
+    },
+    {
+      "method": "POST",
+      "path": "/dns-query/",
+      "operationId": "dohPostSlash",
+      "sourceFile": "server/server_endpoints.go",
+      "spec": false,
+      "exclude": true,
+      "reason": "Same DoH POST handler on the trailing-slash form of ports.dohPath. Binary DNS, not JSON."
+    },
+    {
+      "method": "POST",
+      "path": "/dns-query/{clientID}",
+      "operationId": "dohPostClient",
+      "sourceFile": "server/server_endpoints.go",
+      "spec": false,
+      "exclude": true,
+      "reason": "DoH POST with a client id path segment. Binary DNS, not a JSON control call."
+    },
+    {
+      "method": "GET",
+      "path": "/docs/openapi.yaml",
+      "operationId": "docsOpenapi",
+      "sourceFile": "server/server_endpoints.go",
+      "spec": false,
+      "exclude": true,
+      "reason": "Embedded OpenAPI document for humans and RapiDoc. The connector pins its own inventory instead of fetching this."
+    },
+    {
+      "method": "GET",
+      "path": "/docs/config.schema.json",
+      "operationId": "docsConfigSchema",
+      "sourceFile": "server/server_endpoints.go",
+      "spec": false,
+      "exclude": true,
+      "reason": "Embedded configuration JSON Schema. It is documentation, not a runtime control endpoint."
+    },
+    {
+      "method": "ANY",
+      "path": "/static/*",
+      "operationId": "staticAssets",
+      "sourceFile": "server/server_endpoints.go",
+      "spec": false,
+      "exclude": true,
+      "reason": "Static files for the built-in docs page (RapiDoc and assets). chi Handle matches every method."
+    },
+    {
+      "method": "ANY",
+      "path": "/robots.txt",
+      "operationId": "robotsTxt",
+      "sourceFile": "server/server_endpoints.go",
+      "spec": false,
+      "exclude": true,
+      "reason": "Static robots.txt from the embedded web filesystem. Not a JSON API."
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "operationId": "rootIndex",
+      "sourceFile": "server/server_endpoints.go",
+      "spec": false,
+      "exclude": true,
+      "reason": "HTML index that links to the OpenAPI file, RapiDoc, and the config schema. Not a JSON API."
+    },
+    {
+      "method": "ANY",
+      "path": "/metrics",
+      "operationId": "prometheusMetrics",
+      "sourceFile": "metrics/metrics.go",
+      "spec": false,
+      "exclude": true,
+      "reason": "Prometheus text scrape. Registered only when prometheus.enable is true (default false) at prometheus.path (default /metrics)."
+    },
+    {
+      "method": "GET",
+      "path": "/debug/",
+      "operationId": "pprofRedirect",
+      "sourceFile": "server/server_endpoints.go",
+      "spec": false,
+      "exclude": true,
+      "reason": "pprof index redirect. Registered only when pprof.enable is true, which is the upstream default. Not a DNS API."
+    },
+    {
+      "method": "ANY",
+      "path": "/debug/pprof",
+      "operationId": "pprofIndexRedirect",
+      "sourceFile": "server/server_endpoints.go",
+      "spec": false,
+      "exclude": true,
+      "reason": "pprof redirect to the profile index. Go profiler, registered only when pprof.enable is true."
+    },
+    {
+      "method": "ANY",
+      "path": "/debug/pprof/*",
+      "operationId": "pprofIndex",
+      "sourceFile": "server/server_endpoints.go",
+      "spec": false,
+      "exclude": true,
+      "reason": "pprof index and named profiles under a wildcard. Go profiler, not a Blocky control API."
+    },
+    {
+      "method": "ANY",
+      "path": "/debug/pprof/cmdline",
+      "operationId": "pprofCmdline",
+      "sourceFile": "server/server_endpoints.go",
+      "spec": false,
+      "exclude": true,
+      "reason": "pprof command-line dump. Registered only when pprof.enable is true (default true)."
+    },
+    {
+      "method": "ANY",
+      "path": "/debug/pprof/profile",
+      "operationId": "pprofProfile",
+      "sourceFile": "server/server_endpoints.go",
+      "spec": false,
+      "exclude": true,
+      "reason": "pprof CPU profile. Registered only when pprof.enable is true (default true)."
+    },
+    {
+      "method": "ANY",
+      "path": "/debug/pprof/symbol",
+      "operationId": "pprofSymbol",
+      "sourceFile": "server/server_endpoints.go",
+      "spec": false,
+      "exclude": true,
+      "reason": "pprof symbol lookup. Registered only when pprof.enable is true (default true)."
+    },
+    {
+      "method": "ANY",
+      "path": "/debug/pprof/trace",
+      "operationId": "pprofTrace",
+      "sourceFile": "server/server_endpoints.go",
+      "spec": false,
+      "exclude": true,
+      "reason": "pprof execution trace. Registered only when pprof.enable is true (default true)."
+    },
+    {
+      "method": "ANY",
+      "path": "/debug/vars",
+      "operationId": "expvarVars",
+      "sourceFile": "server/server_endpoints.go",
+      "spec": false,
+      "exclude": true,
+      "reason": "expvar dump mounted with the profiler. Registered only when pprof.enable is true."
+    },
+    {
+      "method": "ANY",
+      "path": "/debug/pprof/goroutine",
+      "operationId": "pprofGoroutine",
+      "sourceFile": "server/server_endpoints.go",
+      "spec": false,
+      "exclude": true,
+      "reason": "pprof goroutine dump. Registered only when pprof.enable is true (default true)."
+    },
+    {
+      "method": "ANY",
+      "path": "/debug/pprof/threadcreate",
+      "operationId": "pprofThreadcreate",
+      "sourceFile": "server/server_endpoints.go",
+      "spec": false,
+      "exclude": true,
+      "reason": "pprof thread-creation profile. Registered only when pprof.enable is true."
+    },
+    {
+      "method": "ANY",
+      "path": "/debug/pprof/mutex",
+      "operationId": "pprofMutex",
+      "sourceFile": "server/server_endpoints.go",
+      "spec": false,
+      "exclude": true,
+      "reason": "pprof mutex profile. Registered only when pprof.enable is true."
+    },
+    {
+      "method": "ANY",
+      "path": "/debug/pprof/heap",
+      "operationId": "pprofHeap",
+      "sourceFile": "server/server_endpoints.go",
+      "spec": false,
+      "exclude": true,
+      "reason": "pprof heap profile. Registered only when pprof.enable is true."
+    },
+    {
+      "method": "ANY",
+      "path": "/debug/pprof/block",
+      "operationId": "pprofBlock",
+      "sourceFile": "server/server_endpoints.go",
+      "spec": false,
+      "exclude": true,
+      "reason": "pprof block profile. Registered only when pprof.enable is true."
+    },
+    {
+      "method": "ANY",
+      "path": "/debug/pprof/allocs",
+      "operationId": "pprofAllocs",
+      "sourceFile": "server/server_endpoints.go",
+      "spec": false,
+      "exclude": true,
+      "reason": "pprof allocation profile. Registered only when pprof.enable is true."
+    }
+  ]
+}

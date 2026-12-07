@@ -1,0 +1,309 @@
+{
+  "project": "0xERR0R/blocky",
+  "version": "0.38.0",
+  "license": "Apache-2.0",
+  "commit": "b8176d2cfef0a3b8db4404c1a98432c66c3b1ba1",
+  "tag": "v0.38.0",
+  "tagObject": "b8176d2cfef0a3b8db4404c1a98432c66c3b1ba1",
+  "tagKind": "lightweight",
+  "root": ".",
+  "sourceSha256": "d873fafc3bfc1d145ee685fff1f77cb145aa3b5c8f7322672ba3ff70412d8552",
+  "routeTreeSha256": "51fe96519d0bcde38dd5257212c3c8037c476f91411da1b369e492368cc2913e",
+  "extractor": "Hand-written inventory of every path and method in docs/api/openapi.yaml at 0xERR0R/blocky v0.38.0, plus routes registered in server/server_endpoints.go, metrics/metrics.go, and chi middleware.Profiler (go-chi/chi v5.5.0) that the spec does not list. DoH paths use the default ports.dohPath /dns-query. Prometheus is registered only when prometheus.enable is true (default false) at prometheus.path (default /metrics). pprof is registered only when pprof.enable is true (default true) under /debug. Purposes are original. Upstream source is not copied into this package. scripts/gen-operations.mjs maps or excludes every inventory route.",
+  "files": [
+    {
+      "path": "docs/api/openapi.yaml",
+      "sha256": "d873fafc3bfc1d145ee685fff1f77cb145aa3b5c8f7322672ba3ff70412d8552"
+    },
+    {
+      "path": "api/api_server.gen.go",
+      "sha256": "fc1cbad687c45ec5bd4bcbe855d2fd4d3a0f91a711a7f42e127ec12206778cca"
+    },
+    {
+      "path": "server/server_endpoints.go",
+      "sha256": "1590b770038bb2b5a7dd6a6f3e319dfc0892f1b379d4b75c5aacacf8efe96f82"
+    },
+    {
+      "path": "server/http.go",
+      "sha256": "c3c7c5f7cf9aa4c735d0e7c67c329c6cd412b244b5954a2577c5d88399543654"
+    },
+    {
+      "path": "metrics/metrics.go",
+      "sha256": "848ecddeadd01f4d3d9696891b7ae965a5f0845fffcddbda20c4ea01b9c7de46"
+    },
+    {
+      "path": "config/metrics.go",
+      "sha256": "b9cc014133b0b29b2f66418fde8d9f5b64dd582e365a93b1fcbdff1ead2de244"
+    },
+    {
+      "path": "config/pprof.go",
+      "sha256": "910cc923a042844ab00909cb535e96fbd0eb4bee091367be86c71542befab74b"
+    }
+  ],
+  "routes": [
+    {
+      "method": "GET",
+      "path": "/api/blocking/disable",
+      "operationId": "disableBlocking",
+      "sourceFile": "api/api_server.gen.go",
+      "handler": "DisableBlocking",
+      "spec": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/blocking/enable",
+      "operationId": "enableBlocking",
+      "sourceFile": "api/api_server.gen.go",
+      "handler": "EnableBlocking",
+      "spec": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/blocking/status",
+      "operationId": "blockingStatus",
+      "sourceFile": "api/api_server.gen.go",
+      "handler": "BlockingStatus",
+      "spec": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/lists/refresh",
+      "operationId": "listRefresh",
+      "sourceFile": "api/api_server.gen.go",
+      "handler": "ListRefresh",
+      "spec": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/query",
+      "operationId": "query",
+      "sourceFile": "api/api_server.gen.go",
+      "handler": "Query",
+      "spec": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/cache/flush",
+      "operationId": "cacheFlush",
+      "sourceFile": "api/api_server.gen.go",
+      "handler": "CacheFlush",
+      "spec": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/stats",
+      "operationId": "getStats",
+      "sourceFile": "api/api_server.gen.go",
+      "handler": "GetStats",
+      "spec": true
+    },
+    {
+      "method": "GET",
+      "path": "/dns-query",
+      "operationId": "dohGet",
+      "sourceFile": "server/server_endpoints.go",
+      "handler": "dohGetRequestHandler",
+      "spec": false
+    },
+    {
+      "method": "GET",
+      "path": "/dns-query/",
+      "operationId": "dohGetSlash",
+      "sourceFile": "server/server_endpoints.go",
+      "handler": "dohGetRequestHandler",
+      "spec": false
+    },
+    {
+      "method": "GET",
+      "path": "/dns-query/{clientID}",
+      "operationId": "dohGetClient",
+      "sourceFile": "server/server_endpoints.go",
+      "handler": "dohGetRequestHandler",
+      "spec": false
+    },
+    {
+      "method": "POST",
+      "path": "/dns-query",
+      "operationId": "dohPost",
+      "sourceFile": "server/server_endpoints.go",
+      "handler": "dohPostRequestHandler",
+      "spec": false
+    },
+    {
+      "method": "POST",
+      "path": "/dns-query/",
+      "operationId": "dohPostSlash",
+      "sourceFile": "server/server_endpoints.go",
+      "handler": "dohPostRequestHandler",
+      "spec": false
+    },
+    {
+      "method": "POST",
+      "path": "/dns-query/{clientID}",
+      "operationId": "dohPostClient",
+      "sourceFile": "server/server_endpoints.go",
+      "handler": "dohPostRequestHandler",
+      "spec": false
+    },
+    {
+      "method": "GET",
+      "path": "/docs/openapi.yaml",
+      "operationId": "docsOpenapi",
+      "sourceFile": "server/server_endpoints.go",
+      "handler": "configureDocsHandler",
+      "spec": false
+    },
+    {
+      "method": "GET",
+      "path": "/docs/config.schema.json",
+      "operationId": "docsConfigSchema",
+      "sourceFile": "server/server_endpoints.go",
+      "handler": "configureDocsHandler",
+      "spec": false
+    },
+    {
+      "method": "ANY",
+      "path": "/static/*",
+      "operationId": "staticAssets",
+      "sourceFile": "server/server_endpoints.go",
+      "handler": "configureStaticAssetsHandler",
+      "spec": false
+    },
+    {
+      "method": "ANY",
+      "path": "/robots.txt",
+      "operationId": "robotsTxt",
+      "sourceFile": "server/server_endpoints.go",
+      "handler": "configureRobotsHandler",
+      "spec": false
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "operationId": "rootIndex",
+      "sourceFile": "server/server_endpoints.go",
+      "handler": "configureRootHandler",
+      "spec": false
+    },
+    {
+      "method": "ANY",
+      "path": "/metrics",
+      "operationId": "prometheusMetrics",
+      "sourceFile": "metrics/metrics.go",
+      "handler": "promhttp.Handler",
+      "spec": false
+    },
+    {
+      "method": "GET",
+      "path": "/debug/",
+      "operationId": "pprofRedirect",
+      "sourceFile": "server/server_endpoints.go",
+      "handler": "middleware.Profiler",
+      "spec": false
+    },
+    {
+      "method": "ANY",
+      "path": "/debug/pprof",
+      "operationId": "pprofIndexRedirect",
+      "sourceFile": "server/server_endpoints.go",
+      "handler": "middleware.Profiler",
+      "spec": false
+    },
+    {
+      "method": "ANY",
+      "path": "/debug/pprof/*",
+      "operationId": "pprofIndex",
+      "sourceFile": "server/server_endpoints.go",
+      "handler": "pprof.Index",
+      "spec": false
+    },
+    {
+      "method": "ANY",
+      "path": "/debug/pprof/cmdline",
+      "operationId": "pprofCmdline",
+      "sourceFile": "server/server_endpoints.go",
+      "handler": "pprof.Cmdline",
+      "spec": false
+    },
+    {
+      "method": "ANY",
+      "path": "/debug/pprof/profile",
+      "operationId": "pprofProfile",
+      "sourceFile": "server/server_endpoints.go",
+      "handler": "pprof.Profile",
+      "spec": false
+    },
+    {
+      "method": "ANY",
+      "path": "/debug/pprof/symbol",
+      "operationId": "pprofSymbol",
+      "sourceFile": "server/server_endpoints.go",
+      "handler": "pprof.Symbol",
+      "spec": false
+    },
+    {
+      "method": "ANY",
+      "path": "/debug/pprof/trace",
+      "operationId": "pprofTrace",
+      "sourceFile": "server/server_endpoints.go",
+      "handler": "pprof.Trace",
+      "spec": false
+    },
+    {
+      "method": "ANY",
+      "path": "/debug/vars",
+      "operationId": "expvarVars",
+      "sourceFile": "server/server_endpoints.go",
+      "handler": "expvar.Handler",
+      "spec": false
+    },
+    {
+      "method": "ANY",
+      "path": "/debug/pprof/goroutine",
+      "operationId": "pprofGoroutine",
+      "sourceFile": "server/server_endpoints.go",
+      "handler": "pprof.Handler",
+      "spec": false
+    },
+    {
+      "method": "ANY",
+      "path": "/debug/pprof/threadcreate",
+      "operationId": "pprofThreadcreate",
+      "sourceFile": "server/server_endpoints.go",
+      "handler": "pprof.Handler",
+      "spec": false
+    },
+    {
+      "method": "ANY",
+      "path": "/debug/pprof/mutex",
+      "operationId": "pprofMutex",
+      "sourceFile": "server/server_endpoints.go",
+      "handler": "pprof.Handler",
+      "spec": false
+    },
+    {
+      "method": "ANY",
+      "path": "/debug/pprof/heap",
+      "operationId": "pprofHeap",
+      "sourceFile": "server/server_endpoints.go",
+      "handler": "pprof.Handler",
+      "spec": false
+    },
+    {
+      "method": "ANY",
+      "path": "/debug/pprof/block",
+      "operationId": "pprofBlock",
+      "sourceFile": "server/server_endpoints.go",
+      "handler": "pprof.Handler",
+      "spec": false
+    },
+    {
+      "method": "ANY",
+      "path": "/debug/pprof/allocs",
+      "operationId": "pprofAllocs",
+      "sourceFile": "server/server_endpoints.go",
+      "handler": "pprof.Handler",
+      "spec": false
+    }
+  ]
+}
